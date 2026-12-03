@@ -11,7 +11,7 @@ for a coding agent, are in `UPGRADING.md` next to this file and at
 https://docs.sweatstack.no/learn/python/upgrading/.
 
 
-## [Unreleased]
+## [0.105.0] - 2026-12-03
 
 Activities can be deleted, through the file they were made from. Nothing is removed or renamed: no
 code changes are needed to upgrade.
