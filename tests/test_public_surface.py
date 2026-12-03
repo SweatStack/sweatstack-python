@@ -40,6 +40,7 @@ class TestResources:
         "oauth",
         "portal",
         "profile",
+        "sources",
         "teams",
         "tests",
         "traces",

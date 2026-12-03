@@ -61,6 +61,11 @@ taxonomy is preserved (`is_standard` is `False`) instead of failing.
   the line to show next to the data (`"Garmin"`), or `None` when it came from no platform. Show
   it next to the data, near its title; Garmin requires it for Garmin data. The server composes
   it: never build it from `platform`.
+- **SourceResponse** (`activities.upload()`, `sources.list()`, `sources.retrieve()`): `id`,
+  `filename`, `type`, `status` (`processing`, `processed` or `failed`), `error` (`code`,
+  `message`), `activity_ids` (the activities made from the file), `created_at`, `external_id`,
+  `writer`, `application_id`, `platform`, `attribution`. An activity's `source_id` is its
+  source's `id`.
 - **UserSummary** (`users.list()`): `id`, `first_name`, `last_name`, `display_name`, `scopes`,
   `is_managed`.
 - **UserResponse** (`users.create()`, `retrieve()`, `update()`): `id`, `first_name`,

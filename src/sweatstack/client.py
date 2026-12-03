@@ -45,6 +45,7 @@ from .resources import (
     OAuth,
     Portal,
     Profile,
+    Sources,
     Teams,
     Tests,
     Traces,
@@ -70,6 +71,7 @@ from .schemas import (
     Scope,
     SourceError,
     SourceResponse,
+    SourceStatus,
     Sport,
     StatusIssueCode,
     StatusIssueResponse,
@@ -386,6 +388,11 @@ class Client:
     def dailies(self) -> Dailies:
         """Daily measures (body mass, HRV, ...): ``/api/v1/dailies/...``."""
         return Dailies(self)
+
+    @cached_property
+    def sources(self) -> Sources:
+        """Uploaded and synced files, and the activities made from them: ``/api/v1/sources/...``."""
+        return Sources(self)
 
     @cached_property
     def profile(self) -> Profile:
@@ -1218,14 +1225,21 @@ class Client:
 
     @staticmethod
     def _require_aware(value: datetime, param: str) -> datetime:
-        """Guard a write timestamp: it must carry an explicit UTC offset.
+        """Guard a timestamp sent to the API: it must carry an explicit UTC offset.
 
         The API stores each timestamp as an absolute instant paired with its local offset,
-        so it rejects naive datetimes with HTTP 422. Failing fast names the argument.
+        so it rejects naive datetimes with HTTP 422, and a naive filter instant is ambiguous.
+        Failing fast names the argument.
 
         Raises:
+            TypeError: If ``value`` is a ``date`` or anything else that is not a ``datetime``.
             ValueError: If ``value`` is timezone-naive.
         """
+        if not isinstance(value, datetime):
+            raise TypeError(
+                f"{param} must be a timezone-aware datetime; got {type(value).__name__} "
+                f"{value!r}. Pass e.g. datetime(2026, 5, 1, tzinfo=timezone.utc)."
+            )
         if value.tzinfo is None or value.tzinfo.utcoffset(value) is None:
             raise ValueError(
                 f"{param} must be timezone-aware; got naive {value!r}. "
@@ -1368,6 +1382,7 @@ __all__ = sorted(
         "Scope",
         "SourceError",
         "SourceResponse",
+        "SourceStatus",
         "Sport",
         "StatusIssueCode",
         "StatusIssueResponse",

@@ -30,6 +30,10 @@ class TestRequireAware:
         assert "timestamp" in message
         assert "timezone-aware" in message
 
+    def test_date_rejected_with_helpful_message(self):
+        with pytest.raises(TypeError, match="start must be a timezone-aware datetime; got date"):
+            Client._require_aware(NAIVE.date(), "start")  # type: ignore[arg-type]
+
     @pytest.mark.parametrize("value", [AWARE_UTC, AWARE_ZONE])
     def test_aware_passes_through_unchanged(self, value: datetime):
         assert Client._require_aware(value, "timestamp") is value

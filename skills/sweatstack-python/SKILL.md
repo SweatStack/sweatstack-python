@@ -49,9 +49,11 @@ from the HTTP operation. Derive a name from the REST API instead of guessing:
 | `PUT /api/v1/users/{id}` (changes the fields you pass) | `client.users.update(id, ...)` |
 | `POST /api/v1/dailies/{measure}` (upsert) | `client.dailies.set(measure, ...)` |
 | `POST /api/v1/portal/sessions` | `client.portal.sessions.create(...)` |
+| `DELETE /api/v1/sources/{id}` | `client.sources.delete(id)` |
 
 Namespaces: `activities` (with `longitudinal`, `app_metadata`), `traces`, `tests`, `dailies`,
-`profile`, `users`, `teams`, `portal`, `oauth`. Every method and its signature: [api.md](api.md).
+`sources`, `profile`, `users`, `teams`, `portal`, `oauth`. Every method and its signature:
+[api.md](api.md).
 
 ## Rules agents get wrong
 
@@ -67,7 +69,11 @@ Namespaces: `activities` (with `longitudinal`, `app_metadata`), `traces`, `tests
   `sports=`. Same for `tags=` and `metrics=`. A parent sport matches its sub-sports.
 - **`limit` is how many items you get**; the SDK pages through the API.
 - **Dates are `datetime.date`** for filters; writes (`traces.create`, `tests.create`) need
-  timezone-aware `datetime`s: `datetime.now(timezone.utc)`.
+  timezone-aware `datetime`s: `datetime.now(timezone.utc)`. One exception: `sources.list()`
+  filters on `created_after` and `created_before`, which are timezone-aware `datetime`s.
+- **Delete an activity by deleting its source:** `client.sources.delete(activity.source_id)`.
+  There is no `activities.delete`. One file can make several activities, and all of them go:
+  check `client.sources.retrieve(activity.source_id).activity_ids` first.
 - **`replace()` clears what you leave out**, including a trace's `test_id`. Retrieve first and
   pass every field back.
 - **Finding a user by name returns every match:** `client.users.list(name="carla")`. Check the

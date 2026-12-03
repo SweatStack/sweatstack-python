@@ -77,6 +77,19 @@ client.dailies.delete("body_mass", date=date(2026, 5, 1))
 accepted with a token from `authenticate()` or one issued to your app, and refused
 (`SweatStackBadRequestError`) with a personal API key.
 
+## sources: `/api/v1/sources/...`
+
+A source is a file uploaded or synced for a user; one file can make several activities. There is
+no `activities.delete`: an activity is deleted with its source, and so is every other activity in
+that source's `activity_ids`.
+
+```python
+client.sources.list(status="processing", writer=None, platform=None, created_after=datetime(2026, 5, 1, tzinfo=timezone.utc), created_before=None, limit=50, offset=0)  # newest first
+client.sources.retrieve("src_123")              # SourceResponse: status, error, activity_ids
+client.sources.delete("src_123")                # the source and all its activities
+client.sources.delete_relayed(external_id="1001")  # a file your app uploaded with external_id=
+```
+
 ## profile: the user the client acts as
 
 ```python

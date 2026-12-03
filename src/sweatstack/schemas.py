@@ -38,6 +38,7 @@ from .openapi_schemas import (
     Scope,
     SourceError,
     SourceResponse,
+    SourceStatus,
     StatusIssueCode,
     StatusIssueResponse,
     TeamResponse,

@@ -73,6 +73,8 @@ Python.
   with the same name and semantics. Don't add other client-side filters.
 - `output=` is a client-side choice of container on the data endpoints. See "Output backends".
 - `activities.longitudinal` groups the three `/activities/longitudinal-*` endpoints.
+- `DELETE /sources?external_id=` is `sources.delete_relayed(external_id=...)`. The rules give
+  no name for a delete addressed by a query parameter, and "relayed" is the API's own word for it.
 - Convenience composites that wrap several calls are a last resort. The 0.91 redesign removed
   them (`get_latest_activity_data` became chaining); add one only when a real workflow is
   awkward through the literal surface.

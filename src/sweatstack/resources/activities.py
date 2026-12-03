@@ -35,7 +35,11 @@ _PAGE_SIZE = 100
 
 
 class Activities(Resource):
-    """Activities: the summaries, their time series, and analyses over one or many."""
+    """Activities: the summaries, their time series, and analyses over one or many.
+
+    To delete an activity, delete the file it was made from, its source:
+    ``client.sources.delete(activity.source_id)``. That deletes every activity made from the file.
+    """
 
     @cached_property
     def app_metadata(self) -> ActivityAppMetadata:
@@ -556,8 +560,8 @@ class Activities(Resource):
 
         Returns:
             list[SourceResponse]: One entry per file, with who wrote it, where it came from and
-            its ``external_id``. ``status`` starts as ``"processing"``; retrieve the activities
-            by ID once processed.
+            its ``external_id``. ``status`` starts as ``"processing"``; follow it with
+            ``client.sources.retrieve(source.id)`` until it is ``"processed"``.
 
         Raises:
             FileNotFoundError: If a file does not exist.

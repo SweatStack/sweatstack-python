@@ -14,6 +14,7 @@ from .dailies import Dailies
 from .oauth import OAuth
 from .portal import Portal, PortalSessions
 from .profile import Profile
+from .sources import Sources
 from .teams import Teams
 from .tests import Tests
 from .traces import Traces
@@ -29,6 +30,7 @@ __all__ = [
     "PortalSessions",
     "Profile",
     "ProfileAppMetadata",
+    "Sources",
     "Teams",
     "TestAppMetadata",
     "Tests",

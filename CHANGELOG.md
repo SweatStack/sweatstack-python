@@ -11,6 +11,30 @@ for a coding agent, are in `UPGRADING.md` next to this file and at
 https://docs.sweatstack.no/learn/python/upgrading/.
 
 
+## [Unreleased]
+
+Activities can be deleted, through the file they were made from. Nothing is removed or renamed: no
+code changes are needed to upgrade.
+
+### Added
+
+- `client.sources`: the files uploaded or synced for a user, and the activities made from them.
+  `sources.list()` filters by status, writer, platform and creation time; `sources.retrieve()`
+  shows what became of an upload.
+- Deleting activities: `client.sources.delete(source_id)` deletes a source and every activity made
+  from it. An activity's source is `activity.source_id`. Check
+  `client.sources.retrieve(activity.source_id).activity_ids` first: one file can make more than
+  one activity.
+- `client.sources.delete_relayed(external_id=...)`: an app deletes a file it relayed, by its own
+  ID, for example when the platform it came from deleted the activity.
+- `SourceStatus` is exported from `sweatstack`.
+
+### Fixed
+
+- A `date` passed where the SDK needs a timezone-aware `datetime` (`traces.create(timestamp=...)`,
+  `tests.create(start=...)`, ...) raises a `TypeError` that names the parameter, instead of an
+  `AttributeError` about `tzinfo`.
+
 ## [0.104.0] - 2026-11-27
 
 Activities carry their track as a polyline, for drawing a small map. Nothing is removed or renamed:
